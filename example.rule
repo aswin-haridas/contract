@@ -1,0 +1,20 @@
+feature Login
+
+spec {
+  user can login with valid credentials
+}
+
+rules {
+  email must be valid
+  password must contain >= 8 characters
+  invalid credentials must return 401
+  successful login must create a session
+}
+
+checklist {
+  login succeeds
+  wrong password rejected
+  unknown email rejected
+  empty fields rejected
+  session expires after 24h
+}
